@@ -3,8 +3,9 @@ export const STAC_API = 'https://api.imagery.hotosm.org/stac';
 export const TITILER_URL = 'https://titiler.hotosm.org';
 
 // PMTiles source (generated from OAM catalog)
-export const PMTILES_URL =
-  'pmtiles://https://cgiovando-oam-api.s3.us-east-1.amazonaws.com/images.pmtiles';
+export const PMTILES_SOURCE_URL =
+  'https://cgiovando-oam-api.s3.us-east-1.amazonaws.com/images.pmtiles';
+export const PMTILES_URL = `pmtiles://${PMTILES_SOURCE_URL}`;
 
 // Zoom thresholds (proven in oam-vibe)
 export const GRID_MAX_ZOOM = 9;

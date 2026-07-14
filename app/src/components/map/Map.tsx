@@ -1,10 +1,11 @@
 import { useRef, useEffect, useCallback, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { Protocol } from 'pmtiles';
+import { FetchSource, PMTiles, Protocol } from 'pmtiles';
 import { useStore } from '../../stores';
 import {
   PMTILES_URL,
+  PMTILES_SOURCE_URL,
   BASEMAPS,
   FOOTPRINT_MIN_ZOOM,
   TMS_LARGE_MIN_ZOOM,
@@ -287,6 +288,12 @@ export default function MapView() {
     unmountedRef.current = false;
 
     const protocol = new Protocol();
+    // When images.pmtiles is re-uploaded, Chrome revalidates cached range chunks with a
+    // stale If-Range ETag; S3 then returns a full 200 body and pmtiles errors out.
+    // pmtiles only applies its no-store workaround on Windows Chrome; force it everywhere.
+    const pmtilesSource = new FetchSource(PMTILES_SOURCE_URL);
+    pmtilesSource.chromeWindowsNoCache = true;
+    protocol.add(new PMTiles(pmtilesSource));
     maplibregl.addProtocol('pmtiles', protocol.tile);
 
     // #7: validate URL params
